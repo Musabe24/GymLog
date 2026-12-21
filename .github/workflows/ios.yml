@@ -1,0 +1,70 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      device_package:
+        description: "Zusätzlich eine unsignierte IPA für das iPhone bauen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Swift-Logik testen
+        run: |
+          xcodebuild -version
+          swift test
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: iOS Simulator bauen
+        run: |
+          xcodebuild -project GymLog.xcodeproj -scheme GymLog -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO build
+          mkdir -p build/artifacts
+          cd build/sim/Build/Products/Debug-iphonesimulator
+          ditto -c -k --keepParent GymLog.app ../../../../artifacts/GymLog-Simulator.zip
+      - name: Simulator-Build hochladen
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: GymLog-Simulator
+          path: build/artifacts/GymLog-Simulator.zip
+          if-no-files-found: error
+          retention-days: 7
+      - name: Optionale unsignierte iPhone-IPA erstellen
+        if: github.event_name == 'workflow_dispatch' && inputs.device_package
+        run: |
+          xcodebuild -project GymLog.xcodeproj -scheme GymLog -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO build
+          mkdir -p build/device-package/Payload
+          ditto build/device/Build/Products/Release-iphoneos/GymLog.app build/device-package/Payload/GymLog.app
+          cd build/device-package
+          ditto -c -k --keepParent Payload ../artifacts/GymLog-unsigned.ipa
+      - name: Unsignierte IPA hochladen
+        if: github.event_name == 'workflow_dispatch' && inputs.device_package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: GymLog-iPhone-unsigned
+          path: build/artifacts/GymLog-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7

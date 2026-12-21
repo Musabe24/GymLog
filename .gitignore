@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+DerivedData/
+build/
+GymLog.xcodeproj/
+*.xcuserstate
+xcuserdata/
+*.mobileprovision
+*.p12
+*.ipa
+*.xcarchive/
+.DS_Store
+.env
