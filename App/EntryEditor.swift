@@ -101,7 +101,7 @@ struct EntryEditor: View {
             .accessibilityLabel(label)
     }
 
-    private func fill(_ value: Measurement) {
+    private func fill(_ value: GymLogCore.Measurement) {
         func display(_ value: Double) -> String {
             value.formatted(.number.locale(locale).grouping(.never).precision(.fractionLength(0...6)))
         }
@@ -115,7 +115,7 @@ struct EntryEditor: View {
 
     private func save() {
         do {
-            let value: Measurement
+            let value: GymLogCore.Measurement
             if kind == .strength {
                 guard let kg = decimal(first), let reps = Int(second.trimmingCharacters(in: .whitespacesAndNewlines)) else {
                     throw TrainingError.invalidStrength
