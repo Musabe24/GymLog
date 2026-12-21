@@ -1,6 +1,6 @@
 # GymLog
 
-Ein natives Trainingstagebuch für iPhone (iOS 17+), geschrieben in SwiftUI. Auf dem HP lässt sich das Projekt im Editor bearbeiten. Weder Swift Playgrounds auf dem iPad noch ein Backend sind nötig.
+Ein natives Trainingstagebuch für iPhone (iOS 17+), geschrieben in SwiftUI. Die App funktioniert offline und benötigt kein Backend.
 
 ## Im Gym
 
@@ -20,4 +20,4 @@ Die App speichert nach jeder Änderung lokal. Ein laufendes Training bleibt nach
 
 ## GitHub und Installation
 
-Die [Build- und Signieranleitung](docs/iphone-test.md) trennt GitHub Actions, Geräte-Signierung und späteren App-Store-Vertrieb. Das Repo wird erst bei tatsächlicher Veröffentlichung öffentlich. Vorher Veröffentlichungsname, Commit-E-Mail und gewünschte Lizenz prüfen.
+Die [Build- und Signieranleitung](docs/iphone-test.md) trennt GitHub Actions, Geräte-Signierung und späteren App-Store-Vertrieb.

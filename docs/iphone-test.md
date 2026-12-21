@@ -2,7 +2,7 @@
 
 ## GitHub Actions
 
-Sobald das Repository auf GitHub liegt, baut **iOS build** bei einem Push auf main und bei Pull Requests auf einem macOS-Runner. Es führt Swift-Tests aus und baut eine Simulator-App. Das Simulator-Artefakt funktioniert nicht auf einem echten iPhone.
+**iOS build** läuft bei Pushes auf `main` und bei Pull Requests auf einem macOS-Runner. Es führt Swift-Tests aus und baut eine Simulator-App. Das Simulator-Artefakt funktioniert nicht auf einem echten iPhone.
 
 Unter **Actions → iOS build → Run workflow** lässt sich zusätzlich `device_package` anwählen. Das Artefakt **GymLog-iPhone-unsigned** enthält eine unsignierte `GymLog-unsigned.ipa`. Die kann nicht direkt auf dem iPhone installiert werden. Es werden keine Apple-IDs, Zertifikate oder Passwörter in der Pipeline benötigt.
 
@@ -16,7 +16,7 @@ Unter **Actions → iOS build → Run workflow** lässt sich zusätzlich `device
 
 ## Alternative mit Windows oder macOS
 
-Die unsignierte Geräte-IPA lässt sich als Testkandidat lokal mit einem Drittanbieter-Werkzeug wie [Sideloadly](https://sideloadly.io/) neu signieren. Dieser Weg ist nicht mit GymLog auf einem Gerät getestet; die Apple-Anmeldung bleibt beim Nutzer. Der Fedora-HP und ein GitHub Actions Build allein liefern noch keinen verifizierten Installationsweg. Keine Apple-Zugangsdaten ins Repo, in GitHub-Secrets oder in den Chat legen.
+Die unsignierte Geräte-IPA lässt sich als Testkandidat lokal mit einem Drittanbieter-Werkzeug wie [Sideloadly](https://sideloadly.io/) neu signieren. Dieser Weg ist nicht mit GymLog auf einem Gerät getestet; die Apple-Anmeldung bleibt beim Nutzer. Der GitHub-Actions-Build ersetzt die Signierung für das Zielgerät nicht. Für diesen Workflow sind keine Apple-Zugangsdaten erforderlich.
 
 Später kann ein bezahltes Apple Developer Program den Weg zu TestFlight und zum App Store eröffnen. Für diesen ersten Teststand ist die Mitgliedschaft nicht nötig.
 
